@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Big Island Hawaii Top Dining Interactive Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #map {
+      height: 100vh;
+      width: 100vw;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    // Initialize map centered on Big Island Hawaii
+    const map = L.map('map').setView([19.7, -155.6], 9);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // JSON dataset for top dining
+    const data = {
+      "TopDining": [
+        {
+          "name": "Brown's Beach House",
+          "latitude": 19.9350,
+          "longitude": -155.8870,
+          "description": "Oceanfront at Fairmont Orchid, Kohala Coast. Fresh seafood, Hawaiian fusion. Reserve via OpenTable. Sunset views, farm-to-table."
+        },
+        {
+          "name": "Manta",
+          "latitude": 19.6400,
+          "longitude": -155.9960,
+          "description": "At Mauna Kea Beach Hotel. Pacific Rim cuisine, manta ray viewing. Reserve early. Sustainable sourcing."
+        },
+        {
+          "name": "Meridia",
+          "latitude": 19.9250,
+          "longitude": -155.8820,
+          "description": "Mediterranean at Westin Hapuna Beach Resort. Ocean views, fresh ingredients. Reserve via OpenTable."
+        },
+        {
+          "name": "CanoeHouse",
+          "latitude": 19.6380,
+          "longitude": -155.9900,
+          "description": "At Mauna Lani Resort. Hawaiian-inspired, beachfront. Reserve for dinner. Local farms."
+        },
+        {
+          "name": "Kamuela Provision Company",
+          "latitude": 19.6400,
+          "longitude": -156.0000,
+          "description": "At Hilton Waikoloa Village. Steak and seafood, ocean views. Reserve via OpenTable."
+        },
+        {
+          "name": "Lava Lava Beach Club",
+          "latitude": 19.6380,
+          "longitude": -156.0100,
+          "description": "Casual beachfront at Waikoloa. Hawaiian plates, live music. No reservations."
+        },
+        {
+          "name": "Merriman's Waimea",
+          "latitude": 20.0210,
+          "longitude": -155.6680,
+          "description": "Farm-to-table in Waimea. Hawaiian fusion, local ingredients. Reserve via OpenTable."
+        },
+        {
+          "name": "Hilo Bay Café",
+          "latitude": 19.7240,
+          "longitude": -155.0850,
+          "description": "Bay views in Hilo. Eclectic menu, local produce. Reserve for dinner."
+        },
+        {
+          "name": "Moon and Turtle",
+          "latitude": 19.7230,
+          "longitude": -155.0840,
+          "description": "Seafood in Hilo. Sustainable, creative dishes. Reserve ahead."
+        },
+        {
+          "name": "Foster's Kitchen",
+          "latitude": 19.6400,
+          "longitude": -155.9960,
+          "description": "Comfort food in Kona. Local twists, casual vibe. Walk-in friendly."
+        }
+      ]
+    };
+
+    // Layer group for dining
+    const diningLayer = L.layerGroup();
+
+    // Custom dark red marker icon
+    const darkRedIcon = L.icon({
+      iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34]
+    });
+
+    // Add dining spots with dark red markers
+    data.TopDining.forEach(dining => {
+      L.marker([dining.latitude, dining.longitude], {
+        icon: darkRedIcon
+      }).addTo(diningLayer).bindPopup(`<b>${dining.name}</b><br>${dining.description}`);
+    });
+
+    // Add layer to map
+    diningLayer.addTo(map);
+
+    // Add layer control
+    L.control.layers({}, { 'Top Dining': diningLayer }).addTo(map);
+  </script>
+</body>
+</html>
